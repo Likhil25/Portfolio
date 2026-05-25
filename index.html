@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manda Likhil Madhav | IBM i & COBOL Developer</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg: #05070a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-blue: #00d2ff;
+            --accent-purple: #9d50bb;
+            --text: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1a1a2e, #05070a);
+        }
+
+        /* Animated Background Gradients */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1; z-index: -1;
+        }
+
+        /* Navigation - Glassmorphism */
+        nav {
+            position: fixed; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 7, 10, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border); z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; background: linear-gradient(to right, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links a { color: var(--text); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; opacity: 0.7; }
+        .nav-links a:hover { opacity: 1; color: var(--accent-blue); }
+
+        /* Hero Section with 3D Depth */
+        header {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; perspective: 1000px;
+        }
+        .hero-content {
+            transform: translateZ(50px);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 1rem; font-weight: 800; }
+        .hero-tag {
+            display: inline-block; padding: 5px 15px; border-radius: 50px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            font-size: 0.9rem; font-weight: 600; margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+        .hero-sub { font-size: 1.2rem; color: #aaa; max-width: 600px; margin: 0 auto 2rem; }
+
+        /* Section Styling */
+        section { padding: 100px 10%; position: relative; }
+        h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; position: relative; }
+        h2::after { content: ""; display: block; width: 50px; height: 4px; background: var(--accent-blue); margin: 10px auto; border-radius: 10px; }
+
+        /* 3D Skill Cards */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .skill-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 40px; border-radius: 20px; backdrop-filter: blur(10px);
+            transition: 0.5s; transform-style: preserve-3d;
+        }
+        .skill-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.1);
+        }
+        .skill-card i { font-size: 2.5rem; margin-bottom: 20px; background: linear-gradient(to bottom, #fff, var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .skill-tag { background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; border: 1px solid var(--glass-border); }
+        .skill-tag.highlight { border-color: var(--accent-blue); color: var(--accent-blue); font-weight: bold; }
+
+        /* Experience Timeline */
+        .timeline { border-left: 2px solid var(--glass-border); padding-left: 40px; margin-left: 20px; }
+        .exp-item { position: relative; margin-bottom: 60px; background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid var(--glass-border); }
+        .exp-item::before {
+            content: ""; position: absolute; left: -51px; top: 20px;
+            width: 20px; height: 20px; background: var(--bg);
+            border: 4px solid var(--accent-blue); border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-blue);
+        }
+
+        /* 3D Project Hover Effect */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .project-card {
+            position: relative; overflow: hidden; border-radius: 20px; height: 350px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 30px;
+            transition: 0.4s;
+        }
+        .project-card:hover { transform: scale(1.02); border-color: var(--accent-purple); box-shadow: 0 10px 30px rgba(157, 80, 187, 0.2); }
+        .project-card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9)); z-index: 1;
+        }
+        .project-content { z-index: 2; }
+
+        /* Footer / Contact */
+        footer { padding: 100px 10% 50px; text-align: center; border-top: 1px solid var(--glass-border); }
+        .cta-btn {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; display: inline-block; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.4);
+        }
+        .cta-btn:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(0, 210, 255, 0.6); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MLM.DEV</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="mailto:likhilmadhav25@gmail.com">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <div class="hero-tag">IBM i / AS400 & COBOL Specialist</div>
+            <h1>MANDA LIKHIL<br><span style="color: var(--accent-blue)">MADHAV</span></h1>
+            <p class="hero-sub">Modernizing enterprise legacy systems with RPGLE, COBOL, and Python-driven Data Science.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="#projects" class="cta-btn">View My Portfolio</a>
+                <a href="https://linkedin.com/in/likhil-madhav-933710252/" class="cta-btn" style="background: var(--glass);">LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="skills">
+        <h2>Core Expertise</h2>
+        <div class="skills-grid">
+            <!-- IBM i Card -->
+            <div class="skill-card">
+                <i class="fas fa-server"></i>
+                <h3>Mainframe & IBM i</h3>
+                <p style="font-size: 0.9rem; color: #888;">Legacy Modernization & Development</p>
+                <div class="skill-list">
+                    <span class="skill-tag highlight">COBOL</span>
+                    <span class="skill-tag highlight">RPGLE (Fixed/Free)</span>
+                    <span class="skill-tag">SQLRPGLE</span>
+                    <span class="skill-tag">CLLE</span>
+                    <span class="skill-tag">DDS</span>
+                    <span class="skill-tag">DB2 for i</span>
+                    <span class="skill-tag">Subfiles</span>
+                </div>
+            </div>
+
+            <!-- Modern Dev Card -->
+            <div class="skill-card">
+                <i class="fas fa-code"></i>
+                <h3>Full Stack & Logic</h3>
+                <p style="font-size: 0.9rem; color: #888;">Modern Application Layers</p>
+                <div class="skill-list">
+                    <span class="skill-tag highlight">Python</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">HTML5/CSS3</span>
+                    <span class="skill-tag">REST APIs</span>
+                    <span class="skill-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <!-- Analytics Card -->
+            <div class="skill-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Data Science</h3>
+                <p style="font-size: 0.9rem; color: #888;">Analytics & Machine Learning</p>
+                <div class="skill-list">
+                    <span class="skill-tag highlight">Power BI</span>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NLP</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Career Timeline</h2>
+        <div class="timeline">
+            <div class="exp-item">
+                <h4 style="color: var(--accent-blue)">Feb 2024 - April 2024</h4>
+                <h3>IBM i / AS400 Associate Developer</h3>
+                <p style="font-weight: bold; margin-bottom: 10px;">UST | Project: COSTCO</p>
+                <ul style="color: #999; font-size: 0.9rem; line-height: 1.8;">
+                    <li>Maintained production-grade RPGLE and Free-Format RPG applications for retail supply chain.</li>
+                    <li>Managed job automation through CLLE and handled DB2 table operations with SQLRPGLE.</li>
+                    <li>Integrated COBOL logic modules for legacy transaction processing.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <h4 style="color: var(--accent-purple)">Jul 2023 - Dec 2023</h4>
+                <h3>Full Stack Project Intern</h3>
+                <p style="font-weight: bold; margin-bottom: 10px;">HCL Enterprises</p>
+                <ul style="color: #999; font-size: 0.9rem; line-height: 1.8;">
+                    <li>Engineered a Hospital Management System with full CRUD functionality.</li>
+                    <li>Utilized MongoDB for scalable patient record storage and JavaScript for interactive front-end logic.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Innovative Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <span style="color: var(--accent-blue); font-size: 0.8rem; font-weight: bold;">AI & PYTHON</span>
+                    <h3>Medical Chatbot (NLP)</h3>
+                    <p style="color: #ccc; font-size: 0.85rem; margin: 10px 0;">Voice-enabled medical assistant with intent classification and 500-query accuracy testing.</p>
+                </div>
+            </div>
+            <div class="project-card" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1551288049-bbb6518149ad?auto=format&fit=crop&w=800&q=80'); background-size: cover;">
+                <div class="project-content">
+                    <span style="color: var(--accent-purple); font-size: 0.8rem; font-weight: bold;">DATA SCIENCE</span>
+                    <h3>Sentiment Analysis</h3>
+                    <p style="color: #ccc; font-size: 0.85rem; margin: 10px 0;">Processing 3,000+ customer reviews using TF-IDF vectorization for business insights.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-content">
+                    <span style="color: var(--accent-blue); font-size: 0.8rem; font-weight: bold;">MAINFRAME</span>
+                    <h3>Inventory Management</h3>
+                    <p style="color: #ccc; font-size: 0.85rem; margin: 10px 0;">AS/400 based Stock Intake/Outtake tracker developed using RPGLE and Subfiles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Ready to build the future of Legacy?</h2>
+        <p style="margin-bottom: 30px; opacity: 0.7;">Currently based in Pune, India | Open to Global Opportunities</p>
+        <a href="mailto:likhilmadhav25@gmail.com" class="cta-btn">Send an Email</a>
+        
+        <div style="margin-top: 50px; font-size: 1.5rem;">
+            <a href="https://github.com/Likhil25" style="color: white; margin: 0 15px;"><i class="fab fa-github"></i></a>
+            <a href="#" style="color: white; margin: 0 15px;"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.7rem; opacity: 0.4;">© 2024 Manda Likhil Madhav. Built with modern CSS & 3D Glassmorphism.</p>
+    </footer>
+
+</body>
+</html>
