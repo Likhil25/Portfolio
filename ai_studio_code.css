@@ -1,0 +1,43 @@
+/* 1. Optimized Header for Mobile/Desktop Calibration */
+header {
+    min-height: 100vh; /* Changed from height to min-height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px; /* Forces content below the Nav Bar */
+    padding-bottom: 50px;
+    perspective: 1000px;
+}
+
+/* 2. Fix the Designation (Hero Tag) Visibility */
+.hero-tag {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+    color: white !important; /* Ensures text is always visible */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 25px; /* Adds space so it doesn't touch the name */
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.4);
+    position: relative;
+    z-index: 5; /* Brings it to the front */
+}
+
+/* 3. Mobile Specific Calibration (Important!) */
+@media (max-width: 768px) {
+    h1 { 
+        font-size: 2.8rem; /* Slightly smaller for mobile phones */
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+    .hero-tag {
+        font-size: 0.75rem; /* Makes tag fit on one line on small phones */
+        padding: 5px 15px;
+    }
+    .hero-sub {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+}
